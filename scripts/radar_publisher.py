@@ -32,7 +32,7 @@ RSS_FEEDS = [
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RADAR_JSON_PATH = REPO_ROOT / "src" / "data" / "radar-posts.json"
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 
 class RadarBriefing(BaseModel):
