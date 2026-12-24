@@ -9,6 +9,7 @@ caption to out/ig-carousel/caption.txt.
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import sys
@@ -332,7 +333,22 @@ def build_caption(post: dict[str, Any]) -> str:
     return caption
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate a 4-slide 1080x1350 IG carousel from radar-posts.json."
+    )
+    parser.add_argument(
+        "--index",
+        type=int,
+        default=0,
+        help="Zero-based index of the entry in src/data/radar-posts.json (default: 0).",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+
     if not RADAR_JSON_PATH.exists():
         print(f"[error] Missing {RADAR_JSON_PATH}", file=sys.stderr)
         return 1
@@ -344,9 +360,20 @@ def main() -> int:
         print("No radar posts found in radar-posts.json; skipping carousel generation.")
         return 0
 
-    latest_post = posts[0]
-    slides_html = build_slides(latest_post)
-    caption_text = build_caption(latest_post)
+    if args.index < 0 or args.index >= len(posts):
+        print(
+            f"[error] --index {args.index} is out of range (valid: 0..{len(posts) - 1}).",
+            file=sys.stderr,
+        )
+        return 1
+
+    selected_post = posts[args.index]
+    print(
+        f"Rendering IG carousel for index {args.index}: "
+        f"{selected_post.get('id', '')} - {selected_post.get('title', '')}"
+    )
+    slides_html = build_slides(selected_post)
+    caption_text = build_caption(selected_post)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     caption_path = OUT_DIR / "caption.txt"
