@@ -10,6 +10,7 @@ const Services = () => {
 
   const pricingPlans = [
     {
+      code: "01 // AUDIT",
       name: t('services.audit.name'),
       price: t('services.audit.price'),
       description: t('services.audit.description'),
@@ -22,6 +23,7 @@ const Services = () => {
       cta: t('services.audit.cta'),
     },
     {
+      code: "02 // AGENTS",
       name: t('services.agents.name'),
       price: t('services.agents.price'),
       description: t('services.agents.description'),
@@ -36,6 +38,7 @@ const Services = () => {
       featured: true,
     },
     {
+      code: "03 // PLATFORM",
       name: t('services.platform.name'),
       price: t('services.platform.price'),
       description: t('services.platform.description'),
@@ -79,16 +82,19 @@ const Services = () => {
           {pricingPlans.map((plan, index) => (
             <Card 
               key={index} 
-              className={`bg-card border-border transition-all duration-300 hover:border-primary/50 flex flex-col ${
-                plan.featured ? 'ring-2 ring-primary shadow-lg' : ''
+              className={`bg-card/60 backdrop-blur-md border-white/10 transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_-10px_hsl(var(--primary)/0.18)] hover:-translate-y-1 flex flex-col overflow-hidden ${
+                plan.featured ? 'ring-1 ring-primary/60 shadow-[0_0_35px_-12px_hsl(var(--primary)/0.2)]' : ''
               }`}
             >
               {plan.featured && (
-                <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium uppercase tracking-wide">
+                <div className="bg-primary text-primary-foreground text-center py-2 text-xs font-mono font-semibold uppercase tracking-widest">
                   {t('services.recommended')}
                 </div>
               )}
               <CardHeader>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-primary/80 mb-1 block">
+                  {plan.code}
+                </span>
                 <CardTitle className="text-2xl font-heading tracking-wide">{plan.name}</CardTitle>
                 <CardDescription className="text-muted-foreground min-h-[48px] pt-1">
                   {plan.description}

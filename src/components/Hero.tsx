@@ -39,6 +39,17 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
+          {/* Live System Status Badge */}
+          <div className="mb-6 flex justify-center">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card/60 backdrop-blur-md border border-white/10 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-foreground/90 shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>SYSTEM STATUS: PIPELINES ACTIVE</span>
+            </div>
+          </div>
+
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-extrabold tracking-wider mb-8 sm:mb-10 text-foreground leading-tight sm:leading-none">
             {t('hero.title.line1')}<br />{t('hero.title.line2')}<br className="sm:hidden" />
             <span className="hidden sm:inline"> </span>{t('hero.title.line3')}
@@ -71,7 +82,7 @@ const Hero = () => {
               onClick={scrollToRadar}
               variant="outline"
               size="lg"
-              className="border-border bg-background/40 backdrop-blur-sm text-foreground hover:bg-primary/10 hover:border-primary/50 hover:text-primary transition-all duration-300 text-base sm:text-lg px-8 py-7 sm:py-8 uppercase tracking-wide font-medium gap-2.5"
+              className="border-white/10 bg-background/40 backdrop-blur-sm text-foreground hover:bg-primary/10 hover:border-primary/40 hover:text-primary transition-all duration-300 text-base sm:text-lg px-8 py-7 sm:py-8 uppercase tracking-wide font-medium gap-2.5"
             >
               <Radar className="h-5 w-5 text-primary" />
               {t('hero.secondaryCta')}
