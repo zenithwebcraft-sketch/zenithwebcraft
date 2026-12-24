@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2026-12-24-01",
+    "slug": "sam-altman-calls-for-federal-ai-oversight-agency",
+    "date": "2026-12-24",
+    "title": "Sam Altman Calls for Federal AI Oversight Agency to Manage Model Safety",
+    "whatHappened": "OpenAI CEO Sam Altman published a proposal urging the federal government to establish a dedicated agency focused on AI safety. He argues that government intervention is necessary as advanced models increasingly surpass human capabilities in key domains.",
+    "businessImpact": "Anticipating tighter regulatory compliance prevents costly operational disruptions and potential legal liabilities as AI governance standards shift from voluntary to mandatory.",
+    "agentIdea": "Build an n8n automated monitoring workflow that tracks regulatory updates via Google News API, runs an LLM node to extract compliance mandate changes, and logs action items into a Supabase database while notifying the compliance team via Slack webhook.",
+    "sourceUrl": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government"
+  },
+  {
     "id": "radar-2026-12-23-01",
     "slug": "gemini-flash-structured-ocr-invoice-pipelines",
     "date": "2026-12-23",
