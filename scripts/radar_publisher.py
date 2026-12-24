@@ -32,7 +32,8 @@ RSS_FEEDS = [
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RADAR_JSON_PATH = REPO_ROOT / "src" / "data" / "radar-posts.json"
-MODEL_NAME = "gemini-3.5-flash-lite"
+PRIMARY_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_MODEL = "gemini-3.5-flash"
 
 
 class RadarBriefing(BaseModel):
@@ -160,6 +161,19 @@ def next_post_id(existing_posts: list[dict[str, Any]], date_str: str) -> str:
     return f"{prefix}{max_seq + 1:02d}"
 
 
+def _is_transient_gemini_error(exc: Exception) -> bool:
+    code = getattr(exc, "code", None)
+    if code in (429, 503):
+        return True
+    msg = str(exc).upper()
+    return (
+        "503" in msg
+        or "UNAVAILABLE" in msg
+        or "429" in msg
+        or "RESOURCE_EXHAUSTED" in msg
+    )
+
+
 def synthesize_briefing(article: dict[str, str]) -> RadarBriefing:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -187,20 +201,72 @@ Instructions:
 5. Generate a clean `title` and lowercase hyphenated `slug`.
 """.strip()
 
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=RadarBriefing,
-            temperature=0.3,
-        ),
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=RadarBriefing,
+        temperature=0.3,
     )
 
-    if not response.text:
-        raise RuntimeError("Gemini returned an empty response.")
+    model_plan: list[tuple[str, list[int]]] = [
+        (PRIMARY_MODEL, [5, 15, 30]),
+        (FALLBACK_MODEL, [15]),
+    ]
 
-    return RadarBriefing.model_validate_json(response.text)
+    last_exc: Exception | None = None
+
+    for model_idx, (model_name, wait_schedule) in enumerate(model_plan):
+        max_attempts = len(wait_schedule) if model_idx == 0 else len(wait_schedule) + 1
+        for attempt in range(1, max_attempts + 1):
+            print(
+                f"[gemini] Calling {model_name} (attempt {attempt}/{max_attempts})...",
+                flush=True,
+            )
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                if not response.text:
+                    raise RuntimeError(f"{model_name} returned an empty response.")
+                return RadarBriefing.model_validate_json(response.text)
+            except Exception as exc:
+                last_exc = exc
+                if not _is_transient_gemini_error(exc):
+                    print(
+                        f"[gemini] Non-transient error from {model_name}: {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    raise
+
+                if attempt <= len(wait_schedule):
+                    delay = wait_schedule[attempt - 1]
+                    if attempt < max_attempts:
+                        print(
+                            f"[gemini] Transient error on {model_name} ({exc}). "
+                            f"Retrying in {delay}s...",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                    else:
+                        print(
+                            f"[gemini] {model_name} exhausted {max_attempts} attempts ({exc}). "
+                            f"Waiting {delay}s before falling back to {FALLBACK_MODEL}...",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                    time.sleep(delay)
+                else:
+                    print(
+                        f"[gemini] {model_name} failed on final attempt: {exc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+
+    raise RuntimeError(
+        f"All Gemini synthesis attempts failed. Last error: {last_exc}"
+    )
 
 
 def main() -> int:
