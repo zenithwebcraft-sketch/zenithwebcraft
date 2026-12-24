@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2026-12-24-04",
+    "slug": "managing-ai-fatigue-and-operational-overload-in-the-workplace",
+    "date": "2026-12-24",
+    "title": "Managing AI Fatigue and Operational Overload in the Workplace",
+    "whatHappened": "The rapid and ubiquitous integration of AI into daily operations has created widespread digital fatigue and frustration for teams. Organizations are struggling to balance constant tool churn with practical utility.",
+    "businessImpact": "Unstructured AI adoption leads to employee burnout, fragmented workflows, and wasted software spend. Streamlining tools into purposeful systems saves hours of weekly context-switching and reduces training costs.",
+    "agentIdea": "Build an n8n workflow that ingests internal employee feedback via a webhook, uses Gemini to categorize sentiment and identify redundant software tools, and logs the insights into a Supabase database for weekly operational reviews.",
+    "sourceUrl": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year"
+  },
+  {
     "id": "radar-2026-12-24-03",
     "slug": "comprehensive-guide-to-selecting-right-data-transformation-tools",
     "date": "2026-12-24",
