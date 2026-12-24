@@ -1,176 +1,110 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { useTranslation } from 'react-i18next';
-import portfolioDisuaferca from "@/assets/portfolio-disuaferca.jpg";
-import portfolioDisuafercaProductos from "@/assets/portfolio-disuaferca-productos.jpg";
-import portfolioDisuafercaImportacion from "@/assets/portfolio-disuaferca-importacion.jpg";
-import portfolioDisuafercaBlog from "@/assets/portfolio-disuaferca-blog.jpg";
-import portfolioPeopleFront from "@/assets/portfolio-people-front.jpg";
-import portfolioPeopleMagia from "@/assets/portfolio-people-magia.jpg";
-import portfolioPeopleCamino from "@/assets/portfolio-people-camino.jpg";
-import portfolioPeopleContacto from "@/assets/portfolio-people-contacto.jpg";
-import portfolioLumenFront from "@/assets/portfolio-lumen-front.jpg";
-import portfolioLumenContacto from "@/assets/portfolio-lumen-contacto.jpg";
-import portfolioLumenFuerza from "@/assets/portfolio-lumen-fuerza.jpg";
-import portfolioLumenVitalidad from "@/assets/portfolio-lumen-vitalidad.jpg";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-
-const ImageGallery = ({ images, title }: { images: string[], title: string }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
-
-  return (
-    <div className="relative w-full">
-      <img
-        src={images[currentImageIndex]}
-        alt={`${title} - Image ${currentImageIndex + 1}`}
-        className="w-full rounded-lg"
-      />
-
-      {/* Navigation arrows */}
-      {images.length > 1 && (
-        <>
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
-            onClick={prevImage}
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
-            onClick={nextImage}
-          >
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-
-          {/* Dots indicator */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-            {images.map((_, index) => (
-              <button
-                key={index}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentImageIndex ? 'bg-primary' : 'bg-primary/50'
-                }`}
-                onClick={() => setCurrentImageIndex(index)}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
+import { Bot, ScanText, Workflow, ArrowUpRight } from "lucide-react";
 
 const SelectedWork = () => {
   const { t } = useTranslation();
-  const [selectedProject, setSelectedProject] = useState<{
-    title: string;
-    images: string[];
-    description: string;
-  } | null>(null);
 
-  const projects = [
+  const caseStudies = [
     {
-      title: t('work.disuaferca.title'),
-      images: [
-        portfolioDisuaferca,
-        portfolioDisuafercaProductos,
-        portfolioDisuafercaImportacion,
-        portfolioDisuafercaBlog
-      ],
-      description: t('work.disuaferca.description')
+      title: t('work.tibumetrico.title'),
+      category: t('work.tibumetrico.category'),
+      description: t('work.tibumetrico.description'),
+      icon: Bot,
+      stack: ["Python", "Gemini", "GitHub API", "Vercel"],
     },
     {
-      title: t('work.people.title'),
-      images: [
-        portfolioPeopleFront,
-        portfolioPeopleMagia,
-        portfolioPeopleCamino,
-        portfolioPeopleContacto
-      ],
-      description: t('work.people.description')
+      title: t('work.fivethirty.title'),
+      category: t('work.fivethirty.category'),
+      description: t('work.fivethirty.description'),
+      icon: ScanText,
+      stack: ["Vue.js", "Supabase", "Google Maps API", "Gemini OCR"],
     },
     {
-      title: t('work.lumen.title'),
-      images: [
-        portfolioLumenFront,
-        portfolioLumenFuerza,
-        portfolioLumenVitalidad,
-        portfolioLumenContacto
-      ],
-      description: t('work.lumen.description')
+      title: t('work.outreach.title'),
+      category: t('work.outreach.category'),
+      description: t('work.outreach.description'),
+      icon: Workflow,
+      stack: ["n8n", "Lead Enrichment", "Demo Gen", "Direct Mail"],
     },
   ];
+
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    contactSection?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section id="selected-work" className="py-20 md:py-32">
       <div className="container mx-auto px-6">
-        <motion.h2
-          className="text-4xl md:text-6xl font-heading font-bold mb-16"
+        <motion.div
+          className="mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          {t('work.title')}
-        </motion.h2>
+          <h2 className="text-4xl md:text-6xl font-heading font-bold">
+            {t('work.title')}
+          </h2>
+          <p className="text-muted-foreground mt-4 max-w-2xl font-body text-base md:text-lg">
+            {t('work.subtitle')}
+          </p>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              className="group cursor-pointer relative overflow-hidden rounded-lg aspect-video"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              onClick={() => setSelectedProject(project)}
-            >
-              <img
-                src={project.images[0]}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2">
-                <h3 className="text-2xl font-heading font-bold text-foreground">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-muted-foreground px-4 text-center">Click to view gallery</p>
-              </div>
-            </motion.div>
-          ))}
+          {caseStudies.map((study, index) => {
+            const Icon = study.icon;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                onClick={scrollToContact}
+                className="group cursor-pointer relative overflow-hidden rounded-xl bg-card/50 backdrop-blur-md border border-border hover:border-primary/60 transition-all duration-300 hover:-translate-y-1 p-7 flex flex-col justify-between shadow-lg"
+              >
+                {/* Subtle ambient glow on hover */}
+                <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/15 transition-colors duration-500 pointer-events-none" />
+
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 text-primary">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <span className="text-xs font-medium uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+                      {study.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl font-heading font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                    {study.title}
+                  </h3>
+
+                  <p className="text-sm text-foreground/75 font-body leading-relaxed mb-6">
+                    {study.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-border/60 flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {study.stack.map((tech, techIdx) => (
+                      <span
+                        key={techIdx}
+                        className="text-[11px] font-medium px-2.5 py-0.5 rounded bg-secondary/80 text-muted-foreground border border-border/60"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
-
-      <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
-        <DialogContent className="bg-card border-border max-w-4xl">
-          <DialogHeader>
-            <DialogTitle className="font-heading text-2xl">{selectedProject?.title}</DialogTitle>
-            <DialogDescription className="text-muted-foreground">
-              {selectedProject?.description}
-            </DialogDescription>
-          </DialogHeader>
-          {selectedProject && (
-            <div className="mt-4">
-              <ImageGallery images={selectedProject.images} title={selectedProject.title} />
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 };

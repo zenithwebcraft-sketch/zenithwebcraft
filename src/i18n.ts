@@ -6,80 +6,103 @@ const resources = {
   en: {
     translation: {
       // Hero Section
-      "hero.title.line1": "CRAFTING",
-      "hero.title.line2": "DIGITAL",
+      "hero.title.line1": "AUTOMATION",
+      "hero.title.line2": "WITH",
       "hero.title.line3": "SERENITY.",
-      "hero.subtitle": "Professional websites, seamlessly delivered. Based in Orlando, FL.",
+      "hero.subtitle": "Custom AI agents, intelligent pipelines, and modern web platforms that run your operations while you focus on growth. Based in Orlando, FL.",
       "hero.cta": "Let's Talk",
-      
+      "hero.secondaryCta": "Explore AI Radar",
+
       // Navigation
       "nav.home": "Home",
       "nav.services": "Services",
-      "nav.portfolio": "Portfolio",
+      "nav.caseStudies": "Case Studies",
+      "nav.aiRadar": "AI Radar",
       "nav.about": "About",
       "nav.contact": "Contact",
-      
+
       // Services Section
       "services.title": "SOLUTIONS FOR YOUR VISION.",
       "services.recommended": "Recommended",
-      "services.specialOffer": "Special Offer: Sign up for any annual maintenance plan and get your domain name free for the first year.",
-      
-      // Express Launch Plan
-      "services.express.name": "Express Launch",
-      "services.express.price": "$149",
-      "services.express.description": "Perfect for entrepreneurs and personal projects needing an elegant and effective digital business card.",
-      "services.express.feature1": "Single-Page Website (One-Pager): A fluid and direct design with up to 3 sections (e.g., Home, Services, Contact).",
-      "services.express.feature2": "Fully Responsive & Modern Design: A website that looks amazing on any device.",
-      "services.express.feature3": "Contact Form Integration: So you never miss a business opportunity.",
-      "services.express.feature4": "Social Media Links: Direct links to your profiles.",
-      "services.express.feature5": "1-Week Launch: Once all content is provided.",
-      "services.express.feature6": "1 Week of Post-Launch Support: Includes minor adjustments.",
-      "services.express.feature7": "Optional Monthly Maintenance: $9.99/mo - Includes high-speed hosting, SSL security certificate, and one (1) minor change request per month.",
-      "services.express.cta": "Get Started",
-      
-      // Digital Boost Plan
-      "services.boost.name": "Digital Boost",
-      "services.boost.price": "$300",
-      "services.boost.description": "The ideal solution for growing businesses that need a complete website to showcase their brand, services, and attract their target audience.",
-      "services.boost.feature1": "Everything in the Express Launch plan, plus:",
-      "services.boost.feature2": "Complete Website: Up to 5 pages/sections (e.g., Home, About, Services, Blog, Contact).",
-      "services.boost.feature3": "Integrated Blog Section: So you can share news and valuable content (includes setup of 3 initial posts).",
-      "services.boost.feature4": "Basic SEO Optimization: We help Google understand your business from day one.",
-      "services.boost.feature5": "BONUS: 1 Month of Unlimited Adjustments: Full support during the first 30 days to make your website perfect.",
-      "services.boost.feature6": "Optional Monthly Maintenance: $14.99/mo - Includes high-speed hosting, SSL security certificate, and up to three (3) minor change requests per month.",
-      "services.boost.cta": "Start Building",
-      
-      // Advanced Portal Plan
-      "services.portal.name": "Advanced Portal",
-      "services.portal.price": "Starting at $750",
-      "services.portal.description": "For established businesses or projects that require custom functionality, such as exclusive content for members or specific integrations.",
-      "services.portal.feature1": "Everything in the Digital Boost plan, plus:",
-      "services.portal.feature2": "User Registration & Login System: Allow your visitors to create accounts and access private content.",
-      "services.portal.feature3": "Members-Only Content Area: Website sections visible only to registered users.",
-      "services.portal.feature4": "Extended Website: Up to 10 pages/sections included.",
-      "services.portal.feature5": "Robust Backend Technology: We use leading solutions like Firebase or Supabase for user management, ensuring security and scalability.",
-      "services.portal.feature6": "Priority Support: Preferential attention throughout the development and post-launch phases.",
-      "services.portal.feature7": "Optional Monthly Maintenance: $29.99/mo - Includes high-speed hosting, SSL security certificate, and up to five (5) minor change requests per month.",
-      "services.portal.cta": "Let's Discuss",
-      
-      // Selected Work Section
+      "services.specialOffer": "Need a custom multi-agent architecture? Let's scope your workflow together.",
+
+      // Tier 1: AI Audit & Roadmap
+      "services.audit.name": "AI Audit & Roadmap",
+      "services.audit.price": "Starting at $450",
+      "services.audit.description": "Identify high-ROI bottlenecks in your business before building.",
+      "services.audit.feature1": "Process & workflow bottleneck audit",
+      "services.audit.feature2": "AI agent architecture blueprint",
+      "services.audit.feature3": "Tooling & API stack recommendation (n8n, Gemini, Supabase)",
+      "services.audit.feature4": "Clear ROI implementation timeline",
+      "services.audit.cta": "Book Audit",
+
+      // Tier 2: Custom AI Agents
+      "services.agents.name": "Custom AI Agents",
+      "services.agents.price": "Custom Scope",
+      "services.agents.description": "Autonomous systems built to handle repetitive operations 24/7.",
+      "services.agents.feature1": "Automated data scraping & synthesis pipelines",
+      "services.agents.feature2": "Document OCR & smart extraction workflows",
+      "services.agents.feature3": "Telegram / WhatsApp / CRM AI bots",
+      "services.agents.feature4": "Automated content & publishing engines",
+      "services.agents.feature5": "Full documentation & team handoff",
+      "services.agents.cta": "Build an Agent",
+
+      // Tier 3: Web + AI Platforms
+      "services.platform.name": "Web + AI Platforms",
+      "services.platform.price": "Starting at $2,000",
+      "services.platform.description": "Full-stack web applications powered by intelligent backends.",
+      "services.platform.feature1": "Everything in Custom AI Agents",
+      "services.platform.feature2": "Modern Vue/React web portal (Vercel/Supabase)",
+      "services.platform.feature3": "User auth, dashboards & role-based access",
+      "services.platform.feature4": "Third-party API & webhook integrations",
+      "services.platform.feature5": "Priority maintenance & monitoring",
+      "services.platform.cta": "Start Project",
+
+      // Case Studies / Selected Work Section
       "work.title": "SELECTED WORK.",
-      "work.disuaferca.title": "Disuaferca",
-      "work.disuaferca.description": "A sleek and professional web presence for an international import/export business, focused on trust and efficiency.",
-      "work.people.title": "People Sin Limites",
-      "work.people.description": "A warm and serene digital space for a personal coaching and tarot brand, focusing on introspection and empowerment.",
-      "work.lumen.title": "Proyecto Lumen",
-      "work.lumen.description": "A powerful and motivational platform for a men's transformation journey, centered on community, health, and self-discovery.",
-      
-      // Philosophy Section
+      "work.subtitle": "Production AI pipelines, OCR engines, and autonomous workflows engineered for real-world operations.",
+      "work.tibumetrico.title": "Tibumétrico AI Pipeline",
+      "work.tibumetrico.category": "Autonomous Media Agent",
+      "work.tibumetrico.description": "End-to-end Python & Gemini pipeline that scrapes sports data, analyzes advanced metrics, renders 9:16 vertical videos, and auto-publishes articles via GitHub API & Vercel.",
+      "work.fivethirty.title": "FiveThirtyAI (Route & OCR Engine)",
+      "work.fivethirty.category": "Full-Stack Web + OCR",
+      "work.fivethirty.description": "Route optimization and financial tracking web app built with Vue.js, Supabase, and Google Maps API, featuring automated receipt/route extraction powered by Gemini OCR.",
+      "work.outreach.title": "Automated Local Outreach Engine",
+      "work.outreach.category": "n8n Workflow Automation",
+      "work.outreach.description": "Lead-generation automation using n8n that identifies local businesses without websites, generates custom live demo sites, and triggers automated direct mail campaigns.",
+
+      // AI Automation Radar Section
+      "radar.title": "AI AUTOMATION RADAR.",
+      "radar.subtitle": "Concise, high-signal briefings on practical AI workflows, agent architectures, and automation opportunities.",
+      "radar.whatHappened": "What Happened",
+      "radar.businessImpact": "Business Impact",
+      "radar.agentIdea": "Agent Blueprint",
+      "radar.readSource": "Source",
+      "radar.viewAll": "View Full Radar Archive",
+      "radar.backHome": "Back to Home",
+      "radar.liveProof": "Live Proof: This feed is researched, synthesized, and published automatically by a ZenithWebCraft AI Agent.",
+
+      // Philosophy / About Section
       "philosophy.title": "THE CRAFT.",
-      "philosophy.text": "I believe the best digital experiences are born from a place of calm. In a world of digital noise, my approach is a quiet one: to build with intention, to value clarity over complexity, and to craft websites that feel less like technology and more like a serene, thoughtful space. This is the craft of digital serenity.",
-      
+      "philosophy.text": "I believe the best systems are born from a place of calm. With over two decades in IT operations and systems engineering, my focus is turning chaotic manual workflows into quiet, reliable, automated pipelines. Less operational noise, more clarity—applied AI engineered to run smoothly while you focus on growth.",
+      "philosophy.stats.years": "Years in IT & Systems",
+      "philosophy.stats.pipelines": "Custom Pipelines",
+      "philosophy.stats.agents": "Autonomous Agents",
+      "philosophy.stats.response": "Response Time",
+      "philosophy.values.architecture.title": "Systems Architecture",
+      "philosophy.values.architecture.desc": "Resilient APIs, clean data models, and fault-tolerant workflows built to scale.",
+      "philosophy.values.appliedAi.title": "Applied AI",
+      "philosophy.values.appliedAi.desc": "Practical Gemini & LLM agents grounded in real business ROI, not hype.",
+      "philosophy.values.reliability.title": "Calm Reliability",
+      "philosophy.values.reliability.desc": "Observable, documented pipelines that run quietly in the background 24/7.",
+      "philosophy.values.delivery.title": "End-to-End Delivery",
+      "philosophy.values.delivery.desc": "From scraping and OCR backends to polished React & Vue interfaces.",
+
       // Contact Section
       "contact.title": "LET'S TALK.",
-      "contact.subtitle": "Have a project in mind? Let's create something serene together.",
+      "contact.subtitle": "Have a workflow bottleneck or AI platform in mind? Let's engineer something serene together.",
       "contact.heading": "Get in Touch",
-      "contact.description": "Ready to bring your vision to life? Send me a message and I'll get back to you within 24 hours.",
+      "contact.description": "Ready to automate your operations? Send me a message and I'll get back to you within 24 hours.",
       "contact.responseTime": "Response Time:",
       "contact.responseTimeValue": "Within 24 hours",
       "contact.location": "Location:",
@@ -91,7 +114,7 @@ const resources = {
       "contact.github": "GitHub Projects",
       "contact.form.name": "Your Name",
       "contact.form.email": "Your Email",
-      "contact.form.message": "Tell me about your project",
+      "contact.form.message": "Tell me about your workflow or project",
       "contact.form.submit": "Send Message",
       "contact.form.sending": "Sending...",
       "contact.form.error": "Error",
@@ -99,101 +122,125 @@ const resources = {
       "contact.form.errorEmail": "Please enter a valid email address.",
       "contact.form.success": "Message sent!",
       "contact.form.successMessage": "Thank you for reaching out. I'll get back to you soon.",
-      
+
       // Footer
       "footer.tagline": "Crafting Digital Serenity",
-      "footer.copyright": "© 2025 ZenithWebCraft. All rights reserved.",
+      "footer.subtitle": "Applied AI Agents & Workflow Automation",
+      "footer.copyright": "© 2026 ZenithWebCraft. All rights reserved.",
     }
   },
   es: {
     translation: {
       // Hero Section
-      "hero.title.line1": "CREANDO",
-      "hero.title.line2": "SERENIDAD",
-      "hero.title.line3": "DIGITAL.",
-      "hero.subtitle": "Sitios web profesionales, entregados sin complicaciones. Basado en Orlando, FL.",
+      "hero.title.line1": "AUTOMATIZACIÓN",
+      "hero.title.line2": "CON",
+      "hero.title.line3": "SERENIDAD.",
+      "hero.subtitle": "Agentes de IA a medida, pipelines inteligentes y plataformas web modernas que operan tu negocio mientras te enfocas en crecer. Basado en Orlando, FL.",
       "hero.cta": "Hablemos",
-      
+      "hero.secondaryCta": "Explorar AI Radar",
+
       // Navigation
       "nav.home": "Inicio",
       "nav.services": "Servicios",
-      "nav.portfolio": "Portafolio",
+      "nav.caseStudies": "Casos de Éxito",
+      "nav.aiRadar": "AI Radar",
       "nav.about": "Acerca de",
       "nav.contact": "Contacto",
-      
+
       // Services Section
       "services.title": "SOLUCIONES PARA TU VISIÓN.",
       "services.recommended": "Recomendado",
-      "services.specialOffer": "Oferta Especial: Contrata cualquier plan de mantenimiento anual y obtén tu nombre de dominio gratis el primer año.",
-      
-      // Express Launch Plan
-      "services.express.name": "Lanzamiento Express",
-      "services.express.price": "$149",
-      "services.express.description": "Perfecto para emprendedores y proyectos personales que necesitan una tarjeta de presentación digital elegante y efectiva.",
-      "services.express.feature1": "Sitio Web de Una Página (One-Pager): Un diseño fluido y directo con hasta 3 secciones (ej. Inicio, Servicios, Contacto).",
-      "services.express.feature2": "Diseño Totalmente Responsivo y Moderno: Un sitio web que se ve increíble en cualquier dispositivo.",
-      "services.express.feature3": "Integración de Formulario de Contacto: Para que nunca pierdas una oportunidad de negocio.",
-      "services.express.feature4": "Enlaces a Redes Sociales: Links directos a tus perfiles.",
-      "services.express.feature5": "Lanzamiento en 1 Semana: Una vez que se proporcione todo el contenido.",
-      "services.express.feature6": "1 Semana de Soporte Post-Lanzamiento: Incluye ajustes menores.",
-      "services.express.feature7": "Mantenimiento Mensual Opcional: $9.99/mes - Incluye hosting de alta velocidad, certificado de seguridad SSL, y una (1) solicitud de cambio menor por mes.",
-      "services.express.cta": "Comenzar",
-      
-      // Digital Boost Plan
-      "services.boost.name": "Impulso Digital",
-      "services.boost.price": "$300",
-      "services.boost.description": "La solución ideal para negocios en crecimiento que necesitan un sitio web completo para mostrar su marca, servicios y atraer a su público objetivo.",
-      "services.boost.feature1": "Todo lo del plan Lanzamiento Express, más:",
-      "services.boost.feature2": "Sitio Web Completo: Hasta 5 páginas/secciones (ej. Inicio, Acerca de, Servicios, Blog, Contacto).",
-      "services.boost.feature3": "Sección de Blog Integrada: Para que puedas compartir noticias y contenido valioso (incluye configuración de 3 publicaciones iniciales).",
-      "services.boost.feature4": "Optimización SEO Básica: Ayudamos a Google a entender tu negocio desde el primer día.",
-      "services.boost.feature5": "BONO: 1 Mes de Ajustes Ilimitados: Soporte completo durante los primeros 30 días para hacer tu sitio web perfecto.",
-      "services.boost.feature6": "Mantenimiento Mensual Opcional: $14.99/mes - Incluye hosting de alta velocidad, certificado de seguridad SSL, y hasta tres (3) solicitudes de cambios menores por mes.",
-      "services.boost.cta": "Empezar a Construir",
-      
-      // Advanced Portal Plan
-      "services.portal.name": "Portal Avanzado",
-      "services.portal.price": "Desde $750",
-      "services.portal.description": "Para negocios establecidos o proyectos que requieren funcionalidad personalizada, como contenido exclusivo para miembros o integraciones específicas.",
-      "services.portal.feature1": "Todo lo del plan Impulso Digital, más:",
-      "services.portal.feature2": "Sistema de Registro e Inicio de Sesión: Permite que tus visitantes creen cuentas y accedan a contenido privado.",
-      "services.portal.feature3": "Área de Contenido Solo para Miembros: Secciones del sitio web visibles solo para usuarios registrados.",
-      "services.portal.feature4": "Sitio Web Extendido: Hasta 10 páginas/secciones incluidas.",
-      "services.portal.feature5": "Tecnología Backend Robusta: Usamos soluciones líderes como Firebase o Supabase para gestión de usuarios, garantizando seguridad y escalabilidad.",
-      "services.portal.feature6": "Soporte Prioritario: Atención preferencial durante las fases de desarrollo y post-lanzamiento.",
-      "services.portal.feature7": "Mantenimiento Mensual Opcional: $29.99/mes - Incluye hosting de alta velocidad, certificado de seguridad SSL, y hasta cinco (5) solicitudes de cambios menores por mes.",
-      "services.portal.cta": "Conversemos",
-      
-      // Selected Work Section
-      "work.title": "TRABAJOS SELECCIONADOS.",
-      "work.disuaferca.title": "Disuaferca",
-      "work.disuaferca.description": "Una presencia web elegante y profesional para un negocio internacional de importación/exportación, enfocado en confianza y eficiencia.",
-      "work.people.title": "People Sin Límites",
-      "work.people.description": "Un espacio digital cálido y sereno para una marca de coaching personal y tarot, enfocado en la introspección y el empoderamiento.",
-      "work.lumen.title": "Proyecto Lumen",
-      "work.lumen.description": "Una plataforma poderosa y motivacional para un viaje de transformación masculina, centrado en comunidad, salud y autodescubrimiento.",
-      
-      // Philosophy Section
+      "services.specialOffer": "¿Necesitas una arquitectura multi-agente a medida? Definamos tu flujo juntos.",
+
+      // Tier 1: AI Audit & Roadmap
+      "services.audit.name": "Auditoría IA y Hoja de Ruta",
+      "services.audit.price": "Desde $450",
+      "services.audit.description": "Identifica cuellos de botella de alto ROI en tu negocio antes de construir.",
+      "services.audit.feature1": "Auditoría de procesos y cuellos de botella",
+      "services.audit.feature2": "Plano de arquitectura de agentes IA",
+      "services.audit.feature3": "Recomendación de herramientas y APIs (n8n, Gemini, Supabase)",
+      "services.audit.feature4": "Cronograma claro de implementación y ROI",
+      "services.audit.cta": "Agendar Auditoría",
+
+      // Tier 2: Custom AI Agents
+      "services.agents.name": "Agentes de IA a Medida",
+      "services.agents.price": "Alcance a Medida",
+      "services.agents.description": "Sistemas autónomos diseñados para ejecutar operaciones repetitivas 24/7.",
+      "services.agents.feature1": "Pipelines automatizados de scraping y síntesis de datos",
+      "services.agents.feature2": "Flujos de OCR documental y extracción inteligente",
+      "services.agents.feature3": "Bots de IA para Telegram / WhatsApp / CRM",
+      "services.agents.feature4": "Motores automatizados de contenido y publicación",
+      "services.agents.feature5": "Documentación completa y transferencia al equipo",
+      "services.agents.cta": "Crear un Agente",
+
+      // Tier 3: Web + AI Platforms
+      "services.platform.name": "Plataformas Web + IA",
+      "services.platform.price": "Desde $2,000",
+      "services.platform.description": "Aplicaciones web full-stack impulsadas por backends inteligentes.",
+      "services.platform.feature1": "Todo lo incluido en Agentes de IA a Medida",
+      "services.platform.feature2": "Portal web moderno en Vue/React (Vercel/Supabase)",
+      "services.platform.feature3": "Autenticación de usuarios, dashboards y control de roles",
+      "services.platform.feature4": "Integraciones con APIs externas y webhooks",
+      "services.platform.feature5": "Mantenimiento y monitoreo prioritario",
+      "services.platform.cta": "Iniciar Proyecto",
+
+      // Case Studies / Selected Work Section
+      "work.title": "CASOS DE ÉXITO.",
+      "work.subtitle": "Pipelines de IA en producción, motores OCR y flujos autónomos diseñados para operaciones reales.",
+      "work.tibumetrico.title": "Tibumétrico AI Pipeline",
+      "work.tibumetrico.category": "Agente Autónomo de Medios",
+      "work.tibumetrico.description": "Pipeline integral en Python y Gemini que extrae datos deportivos, analiza métricas avanzadas, renderiza videos verticales 9:16 y publica artículos automáticamente vía GitHub API y Vercel.",
+      "work.fivethirty.title": "FiveThirtyAI (Motor de Rutas y OCR)",
+      "work.fivethirty.category": "Web Full-Stack + OCR",
+      "work.fivethirty.description": "Aplicación web de optimización de rutas y control financiero en Vue.js, Supabase y Google Maps API, con extracción automática de recibos y rutas mediante Gemini OCR.",
+      "work.outreach.title": "Motor Automatizado de Prospección Local",
+      "work.outreach.category": "Automatización con n8n",
+      "work.outreach.description": "Automatización de generación de leads con n8n que identifica negocios locales sin sitio web, genera demos en vivo personalizadas y dispara campañas automáticas de correo directo.",
+
+      // AI Automation Radar Section
+      "radar.title": "AI AUTOMATION RADAR.",
+      "radar.subtitle": "Briefings concisos y de alto valor sobre flujos prácticos de IA, arquitecturas de agentes y oportunidades de automatización.",
+      "radar.whatHappened": "Qué Pasó",
+      "radar.businessImpact": "Impacto en el Negocio",
+      "radar.agentIdea": "Blueprint del Agente",
+      "radar.readSource": "Fuente",
+      "radar.viewAll": "Ver Archivo Completo del Radar",
+      "radar.backHome": "Volver al Inicio",
+      "radar.liveProof": "Prueba en Vivo: Este feed es investigado, sintetizado y publicado automáticamente por un Agente de IA de ZenithWebCraft.",
+
+      // Philosophy / About Section
       "philosophy.title": "EL ARTE.",
-      "philosophy.text": "Creo que las mejores experiencias digitales nacen desde un lugar de calma. En un mundo de ruido digital, mi enfoque es uno tranquilo: construir con intención, valorar la claridad sobre la complejidad, y crear sitios web que se sientan menos como tecnología y más como un espacio sereno y reflexivo. Este es el arte de la serenidad digital.",
-      
+      "philosophy.text": "Creo que los mejores sistemas nacen desde un lugar de calma. Con más de dos décadas en operaciones de TI e ingeniería de sistemas, mi enfoque es transformar flujos manuales caóticos en pipelines automatizados, confiables y serenos. Menos ruido operativo, más claridad: IA aplicada diseñada para funcionar sin fricciones.",
+      "philosophy.stats.years": "Años en TI y Sistemas",
+      "philosophy.stats.pipelines": "Pipelines a Medida",
+      "philosophy.stats.agents": "Agentes Autónomos",
+      "philosophy.stats.response": "Tiempo de Respuesta",
+      "philosophy.values.architecture.title": "Arquitectura de Sistemas",
+      "philosophy.values.architecture.desc": "APIs resilientes, modelos de datos limpios y flujos tolerantes a fallos listos para escalar.",
+      "philosophy.values.appliedAi.title": "IA Aplicada",
+      "philosophy.values.appliedAi.desc": "Agentes prácticos con Gemini y LLMs enfocados en ROI real, no en moda.",
+      "philosophy.values.reliability.title": "Confiabilidad Serena",
+      "philosophy.values.reliability.desc": "Pipelines observables y documentados que operan silenciosamente 24/7.",
+      "philosophy.values.delivery.title": "Entrega Integral",
+      "philosophy.values.delivery.desc": "Desde backends de scraping y OCR hasta interfaces pulidas en React y Vue.",
+
       // Contact Section
       "contact.title": "HABLEMOS.",
-      "contact.subtitle": "¿Tienes un proyecto en mente? Creemos algo sereno juntos.",
+      "contact.subtitle": "¿Tienes un cuello de botella operativo o plataforma de IA en mente? Construyamos algo sereno juntos.",
       "contact.heading": "Ponte en Contacto",
-      "contact.description": "¿Listo para dar vida a tu visión? Envíame un mensaje y te responderé dentro de 24 horas.",
+      "contact.description": "¿Listo para automatizar tus operaciones? Envíame un mensaje y te responderé dentro de 24 horas.",
       "contact.responseTime": "Tiempo de Respuesta:",
       "contact.responseTimeValue": "Dentro de 24 horas",
       "contact.location": "Ubicación:",
       "contact.locationValue": "Orlando, FL",
       "contact.availability": "Disponibilidad:",
       "contact.availabilityValue": "Lunes - Sábado",
-      "contact.email": "contacto@zenithwebcraft.com",
+      "contact.email": "contact@zenithwebcraft.com",
       "contact.linkedin": "Perfil de LinkedIn",
       "contact.github": "Proyectos en GitHub",
       "contact.form.name": "Tu Nombre",
       "contact.form.email": "Tu Correo Electrónico",
-      "contact.form.message": "Cuéntame sobre tu proyecto",
+      "contact.form.message": "Cuéntame sobre tu flujo o proyecto",
       "contact.form.submit": "Enviar Mensaje",
       "contact.form.sending": "Enviando...",
       "contact.form.error": "Error",
@@ -201,20 +248,21 @@ const resources = {
       "contact.form.errorEmail": "Por favor ingresa un correo electrónico válido.",
       "contact.form.success": "¡Mensaje enviado!",
       "contact.form.successMessage": "Gracias por contactarme. Te responderé pronto.",
-      
+
       // Footer
       "footer.tagline": "Creando Serenidad Digital",
-      "footer.copyright": "© 2025 ZenithWebCraft. Todos los derechos reservados.",
+      "footer.subtitle": "Agentes de IA Aplicada y Automatización de Flujos",
+      "footer.copyright": "© 2026 ZenithWebCraft. Todos los derechos reservados.",
     }
   }
 };
 
 i18n
-  .use(LanguageDetector) // Detecta el idioma del navegador
+  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en', // Idioma por defecto si no es español
+    fallbackLng: 'en',
     detection: {
       order: ['navigator', 'htmlTag', 'path', 'subdomain'],
       caches: ['localStorage'],

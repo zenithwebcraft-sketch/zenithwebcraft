@@ -1,16 +1,32 @@
 import { Mail } from "lucide-react";
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Footer = () => {
   const { t } = useTranslation();
-  
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const scrollToSection = (sectionId: string) => {
+    if (location.pathname !== '/') {
+      navigate(`/#${sectionId}`);
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
-  
+
+  const quickLinks = [
+    { id: 'hero', label: t('nav.home') },
+    { id: 'services', label: t('nav.services') },
+    { id: 'selected-work', label: t('nav.caseStudies') },
+    { id: 'ai-radar', label: t('nav.aiRadar') },
+    { id: 'philosophy', label: t('nav.about') },
+    { id: 'contact', label: t('nav.contact') },
+  ];
+
   return (
     <footer className="py-12 border-t border-border bg-secondary/20">
       <div className="container mx-auto px-6">
@@ -20,45 +36,24 @@ const Footer = () => {
             <h3 className="text-xl font-heading font-bold mb-2">ZenithWebCraft</h3>
             <p className="text-sm text-muted-foreground mb-4">{t('footer.tagline')}</p>
             <p className="text-sm text-muted-foreground">
-              Orlando, FL<br/>
-              Professional web design & development
+              Orlando, FL<br />
+              {t('footer.subtitle')}
             </p>
           </div>
-          
+
           {/* Quick Links */}
           <div>
             <h4 className="text-sm font-heading font-bold mb-4 uppercase tracking-wide">Quick Links</h4>
             <nav className="flex flex-col space-y-2">
-              <button
-                onClick={() => scrollToSection('hero')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                {t('nav.home')}
-              </button>
-              <button
-                onClick={() => scrollToSection('services')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                {t('nav.services')}
-              </button>
-              <button
-                onClick={() => scrollToSection('selected-work')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                {t('nav.portfolio')}
-              </button>
-              <button
-                onClick={() => scrollToSection('philosophy')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                {t('nav.about')}
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                {t('nav.contact')}
-              </button>
+              {quickLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
+                >
+                  {link.label}
+                </button>
+              ))}
             </nav>
           </div>
 

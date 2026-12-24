@@ -1,0 +1,22 @@
+[
+  {
+    "id": "radar-2026-12-23-01",
+    "slug": "gemini-flash-structured-ocr-invoice-pipelines",
+    "date": "2026-12-23",
+    "title": "Multimodal OCR Agents Replace Manual Invoice & Receipt Entry",
+    "whatHappened": "Lightweight multimodal models now extract line items, tax IDs, and totals from messy PDFs and mobile photos with schema-guaranteed JSON output in under two seconds. Small operations teams no longer need brittle template-based OCR rules that break whenever a vendor changes layout.",
+    "businessImpact": "Eliminates 10–15 hours per week of manual bookkeeping and reduces data-entry errors by over 90% for service and logistics businesses.",
+    "agentIdea": "Connect a Telegram or WhatsApp bot to n8n and Gemini: staff snap a photo of a receipt, the agent extracts structured JSON, validates totals, and inserts the record directly into Supabase or QuickBooks.",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/structured-output"
+  },
+  {
+    "id": "radar-2026-12-20-02",
+    "slug": "n8n-autonomous-lead-enrichment-outreach",
+    "date": "2026-12-20",
+    "title": "Event-Driven Lead Enrichment & Custom Demo Generation with n8n",
+    "whatHappened": "Combining scheduled web scrapers with LLM synthesis in n8n lets small agencies automatically audit local business listings for missing websites or broken booking flows. Within minutes, an agent can score the lead and spin up a tailored preview page.",
+    "businessImpact": "Cuts prospect research and personalized outreach prep from 45 minutes per lead to under 30 seconds, multiplying outbound capacity without adding headcount.",
+    "agentIdea": "Build an n8n workflow triggered daily: scrape local directory data, verify website status via HTTP check, generate a tailored pitch + live demo URL with Gemini, and queue approved outreach in your CRM.",
+    "sourceUrl": "https://docs.n8n.io/advanced-ai/intro-tutorial/"
+  }
+]

@@ -2,21 +2,39 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { trackNavigation } from '@/analytics';
 import logoZenithWebCraft from "@/assets/logo-zenith-web-craft.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const scrollToSection = (sectionId: string) => {
     trackNavigation(sectionId);
+    setIsMenuOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate(`/#${sectionId}`);
+      return;
+    }
+
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
     }
   };
+
+  const navItems = [
+    { id: 'hero', label: t('nav.home') },
+    { id: 'services', label: t('nav.services') },
+    { id: 'selected-work', label: t('nav.caseStudies') },
+    { id: 'ai-radar', label: t('nav.aiRadar') },
+    { id: 'philosophy', label: t('nav.about') },
+    { id: 'contact', label: t('nav.contact') },
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -35,41 +53,20 @@ const Header = () => {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('hero')}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
-            >
-              {t('nav.home')}
-            </button>
-            <button
-              onClick={() => scrollToSection('services')}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
-            >
-              {t('nav.services')}
-            </button>
-            <button
-              onClick={() => scrollToSection('selected-work')}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
-            >
-              {t('nav.portfolio')}
-            </button>
-            <button
-              onClick={() => scrollToSection('philosophy')}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
-            >
-              {t('nav.about')}
-            </button>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
-            >
-              {t('nav.contact')}
-            </button>
+          <nav className="hidden lg:flex items-center space-x-7">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide"
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button
               onClick={() => scrollToSection('contact')}
               className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 font-medium uppercase tracking-wide"
@@ -81,7 +78,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
+            aria-label="Toggle menu"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -89,38 +87,17 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4">
+          <div className="lg:hidden mt-4 pb-4">
             <nav className="flex flex-col space-y-4">
-              <button
-                onClick={() => scrollToSection('hero')}
-                className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
-              >
-                {t('nav.home')}
-              </button>
-              <button
-                onClick={() => scrollToSection('services')}
-                className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
-              >
-                {t('nav.services')}
-              </button>
-              <button
-                onClick={() => scrollToSection('selected-work')}
-                className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
-              >
-                {t('nav.portfolio')}
-              </button>
-              <button
-                onClick={() => scrollToSection('philosophy')}
-                className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
-              >
-                {t('nav.about')}
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
-              >
-                {t('nav.contact')}
-              </button>
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className="text-left text-sm font-medium hover:text-primary transition-colors uppercase tracking-wide py-2"
+                >
+                  {item.label}
+                </button>
+              ))}
               <Button
                 onClick={() => scrollToSection('contact')}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 font-medium uppercase tracking-wide w-full"

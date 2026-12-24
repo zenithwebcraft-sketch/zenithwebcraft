@@ -7,83 +7,51 @@ import { trackCTAClick } from '@/analytics';
 
 const Services = () => {
   const { t } = useTranslation();
-  
+
   const pricingPlans = [
     {
-      name: t('services.express.name'),
-      price: t('services.express.price'),
-      description: t('services.express.description'),
+      name: t('services.audit.name'),
+      price: t('services.audit.price'),
+      description: t('services.audit.description'),
       features: [
-        "Single-page website (up to 3 sections)",
-        "Fully responsive design",
-        "Contact form integration",
-        "Social media links",
-        "1-week launch time",
-        "1 week post-launch support",
-        "Optional maintenance: $9.99/mo"
+        t('services.audit.feature1'),
+        t('services.audit.feature2'),
+        t('services.audit.feature3'),
+        t('services.audit.feature4'),
       ],
-      featuresEs: [
-        "Sitio web de una página (hasta 3 secciones)",
-        "Diseño totalmente responsive",
-        "Integración de formulario de contacto",
-        "Enlaces a redes sociales",
-        "Lanzamiento en 1 semana",
-        "1 semana de soporte post-lanzamiento",
-        "Mantenimiento opcional: $9.99/mes"
-      ],
-      cta: t('services.express.cta')
+      cta: t('services.audit.cta'),
     },
     {
-      name: t('services.boost.name'),
-      price: t('services.boost.price'),
-      description: t('services.boost.description'),
+      name: t('services.agents.name'),
+      price: t('services.agents.price'),
+      description: t('services.agents.description'),
       features: [
-        "Everything in Express Launch",
-        "Complete website (up to 5 pages)",
-        "Integrated blog section (3 posts included)",
-        "Basic SEO optimization",
-        "BONUS: 1 month unlimited adjustments",
-        "Optional maintenance: $14.99/mo"
+        t('services.agents.feature1'),
+        t('services.agents.feature2'),
+        t('services.agents.feature3'),
+        t('services.agents.feature4'),
+        t('services.agents.feature5'),
       ],
-      featuresEs: [
-        "Todo lo del Lanzamiento Express",
-        "Sitio web completo (hasta 5 páginas)",
-        "Sección de blog integrada (3 posts incluidos)",
-        "Optimización SEO básica",
-        "BONO: 1 mes de ajustes ilimitados",
-        "Mantenimiento opcional: $14.99/mes"
-      ],
-      cta: t('services.boost.cta'),
-      featured: true
+      cta: t('services.agents.cta'),
+      featured: true,
     },
     {
-      name: t('services.portal.name'),
-      price: t('services.portal.price'),
-      description: t('services.portal.description'),
+      name: t('services.platform.name'),
+      price: t('services.platform.price'),
+      description: t('services.platform.description'),
       features: [
-        "Everything in Digital Boost",
-        "User registration & login system",
-        "Members-only content area",
-        "Extended website (up to 10 pages)",
-        "Robust backend (Firebase/Supabase)",
-        "Priority support",
-        "Optional maintenance: $29.99/mo"
+        t('services.platform.feature1'),
+        t('services.platform.feature2'),
+        t('services.platform.feature3'),
+        t('services.platform.feature4'),
+        t('services.platform.feature5'),
       ],
-      featuresEs: [
-        "Todo lo del Impulso Digital",
-        "Sistema de registro e inicio de sesión",
-        "Área de contenido solo para miembros",
-        "Sitio web extendido (hasta 10 páginas)",
-        "Backend robusto (Firebase/Supabase)",
-        "Soporte prioritario",
-        "Mantenimiento opcional: $29.99/mes"
-      ],
-      cta: t('services.portal.cta')
-    }
+      cta: t('services.platform.cta'),
+    },
   ];
 
-  const scrollToContact = () => {
-    trackCTAClick('Services', 'Get Started / Start Building / Let\'s Discuss');
+  const scrollToContact = (ctaLabel: string) => {
+    trackCTAClick('Services', ctaLabel);
     const contactSection = document.getElementById('contact');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -102,56 +70,55 @@ const Services = () => {
         </motion.h2>
 
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 items-stretch"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {pricingPlans.map((plan, index) => {
-            const isSpanish = t('services.title') === 'SOLUCIONES PARA TU VISIÓN.';
-            const features = isSpanish ? plan.featuresEs : plan.features;
-            
-            return (
-              <Card 
-                key={index} 
-                className={`bg-card border-border transition-all duration-300 hover:border-primary/50 ${
-                  plan.featured ? 'ring-2 ring-primary shadow-lg' : ''
-                }`}
-              >
-                {plan.featured && (
-                  <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium uppercase tracking-wide">
-                    {t('services.recommended')}
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="text-2xl font-heading">{plan.name}</CardTitle>
-                  <CardDescription className="text-muted-foreground min-h-[60px]">{plan.description}</CardDescription>
-                  <div className="mt-4 p-4 bg-primary/10 rounded-lg">
-                    <span className="text-5xl font-heading font-bold text-primary">{plan.price}</span>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start gap-3">
-                        <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <span className="text-sm text-card-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-                <CardFooter>
-                  <Button 
-                    onClick={scrollToContact}
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 uppercase tracking-wide"
-                  >
-                    {plan.cta}
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+          {pricingPlans.map((plan, index) => (
+            <Card 
+              key={index} 
+              className={`bg-card border-border transition-all duration-300 hover:border-primary/50 flex flex-col ${
+                plan.featured ? 'ring-2 ring-primary shadow-lg' : ''
+              }`}
+            >
+              {plan.featured && (
+                <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium uppercase tracking-wide">
+                  {t('services.recommended')}
+                </div>
+              )}
+              <CardHeader>
+                <CardTitle className="text-2xl font-heading tracking-wide">{plan.name}</CardTitle>
+                <CardDescription className="text-muted-foreground min-h-[48px] pt-1">
+                  {plan.description}
+                </CardDescription>
+                <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/20">
+                  <span className="text-2xl lg:text-3xl font-heading font-bold text-primary tracking-wide">
+                    {plan.price}
+                  </span>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <ul className="space-y-3">
+                  {plan.features.map((feature, featureIndex) => (
+                    <li key={featureIndex} className="flex items-start gap-3">
+                      <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-card-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+              <CardFooter className="pt-4">
+                <Button 
+                  onClick={() => scrollToContact(plan.cta)}
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 uppercase tracking-wide font-medium"
+                >
+                  {plan.cta}
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
         </motion.div>
 
         <motion.div 
@@ -161,7 +128,7 @@ const Services = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <p className="text-foreground/80 font-body flex items-center justify-center gap-2 flex-wrap">
+          <p className="text-foreground/80 font-body flex items-center justify-center gap-2 flex-wrap text-sm md:text-base">
             <Sparkles className="h-5 w-5 text-primary" />
             <span>{t('services.specialOffer')}</span>
           </p>

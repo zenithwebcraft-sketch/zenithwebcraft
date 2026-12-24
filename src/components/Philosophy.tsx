@@ -1,41 +1,40 @@
 import { motion } from "framer-motion";
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Code, Palette, Rocket } from "lucide-react";
+import { Cpu, Network, ShieldCheck, Layers } from "lucide-react";
 
 const Philosophy = () => {
   const { t } = useTranslation();
-  
+
   const values = [
     {
-      icon: Sparkles,
-      titleEn: "Simplicity",
-      titleEs: "Simplicidad",
-      descEn: "Clean, intuitive designs that users love",
-      descEs: "Diseños limpios e intuitivos que los usuarios aman"
+      icon: Network,
+      title: t('philosophy.values.architecture.title'),
+      desc: t('philosophy.values.architecture.desc'),
     },
     {
-      icon: Code,
-      titleEn: "Quality",
-      titleEs: "Calidad",
-      descEn: "Modern, maintainable code built to last",
-      descEs: "Código moderno y mantenible construido para durar"
+      icon: Cpu,
+      title: t('philosophy.values.appliedAi.title'),
+      desc: t('philosophy.values.appliedAi.desc'),
     },
     {
-      icon: Palette,
-      titleEn: "Aesthetics",
-      titleEs: "Estética",
-      descEn: "Beautiful interfaces that reflect your brand",
-      descEs: "Interfaces hermosas que reflejan tu marca"
+      icon: ShieldCheck,
+      title: t('philosophy.values.reliability.title'),
+      desc: t('philosophy.values.reliability.desc'),
     },
     {
-      icon: Rocket,
-      titleEn: "Performance",
-      titleEs: "Rendimiento",
-      descEn: "Fast, optimized sites that convert",
-      descEs: "Sitios rápidos y optimizados que convierten"
-    }
+      icon: Layers,
+      title: t('philosophy.values.delivery.title'),
+      desc: t('philosophy.values.delivery.desc'),
+    },
   ];
-  
+
+  const stats = [
+    { value: "20+", label: t('philosophy.stats.years') },
+    { value: "100%", label: t('philosophy.stats.pipelines') },
+    { value: "24/7", label: t('philosophy.stats.agents') },
+    { value: "24h", label: t('philosophy.stats.response') },
+  ];
+
   return (
     <section id="philosophy" className="py-20 md:py-32 bg-secondary/30">
       <div className="container mx-auto px-6">
@@ -51,7 +50,7 @@ const Philosophy = () => {
           </motion.h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Main text */}
+            {/* Main text & stats */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -61,24 +60,14 @@ const Philosophy = () => {
               <p className="text-lg md:text-xl text-foreground/90 font-body leading-relaxed mb-8">
                 {t('philosophy.text')}
               </p>
-              
+
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-card p-6 rounded-lg border border-border">
-                  <p className="text-4xl font-bold text-primary mb-2">5+</p>
-                  <p className="text-sm text-muted-foreground">Years Experience</p>
-                </div>
-                <div className="bg-card p-6 rounded-lg border border-border">
-                  <p className="text-4xl font-bold text-primary mb-2">20+</p>
-                  <p className="text-sm text-muted-foreground">Projects Delivered</p>
-                </div>
-                <div className="bg-card p-6 rounded-lg border border-border">
-                  <p className="text-4xl font-bold text-primary mb-2">100%</p>
-                  <p className="text-sm text-muted-foreground">Client Satisfaction</p>
-                </div>
-                <div className="bg-card p-6 rounded-lg border border-border">
-                  <p className="text-4xl font-bold text-primary mb-2">24h</p>
-                  <p className="text-sm text-muted-foreground">Response Time</p>
-                </div>
+                {stats.map((stat, idx) => (
+                  <div key={idx} className="bg-card p-6 rounded-lg border border-border">
+                    <p className="text-4xl font-bold text-primary mb-2">{stat.value}</p>
+                    <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  </div>
+                ))}
               </div>
             </motion.div>
 
@@ -96,10 +85,10 @@ const Philosophy = () => {
                   <div key={index} className="bg-card p-6 rounded-lg border border-border hover:border-primary/50 transition-colors">
                     <Icon className="h-8 w-8 text-primary mb-4" />
                     <h3 className="text-lg font-heading font-bold mb-2">
-                      {t('philosophy.title') === 'EL ARTE.' ? value.titleEs : value.titleEn}
+                      {value.title}
                     </h3>
                     <p className="text-sm text-muted-foreground">
-                      {t('philosophy.title') === 'EL ARTE.' ? value.descEs : value.descEn}
+                      {value.desc}
                     </p>
                   </div>
                 );
