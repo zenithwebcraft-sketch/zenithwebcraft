@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2026-12-24-03",
+    "slug": "comprehensive-guide-to-selecting-right-data-transformation-tools",
+    "date": "2026-12-24",
+    "title": "A Comprehensive Guide to Selecting the Right Data Transformation Tools",
+    "whatHappened": "n8n published a comparative breakdown of the top twelve data transformation tools available today. The guide categorizes solutions ranging from warehouse-native ELT to workflow integrations.",
+    "businessImpact": "Selecting the correct data transformation tool eliminates redundant data pipelines and reduces infrastructure overhead. This ensures operational dashboards reflect accurate data instantly, preventing costly business decisions based on delayed or mismatched metrics.",
+    "agentIdea": "Build an n8n workflow triggered on a schedule to fetch raw data logs from a Supabase database, send the payload to a Gemini node for unstructured data normalization, and automatically insert the clean records back into your data warehouse via API.",
+    "sourceUrl": "https://blog.n8n.io/data-transformation-tools"
+  },
+  {
     "id": "radar-2026-12-24-02",
     "slug": "things-to-do-app-adds-native-integrations-for-chatgpt-and-claude",
     "date": "2026-12-24",
