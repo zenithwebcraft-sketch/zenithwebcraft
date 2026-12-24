@@ -31,10 +31,15 @@ def main() -> int:
     import requests
 
     slide_paths = [OUT_DIR / f"slide-{i}.png" for i in range(1, 5)]
-    missing = [str(p) for p in slide_paths if not p.exists()]
-    if missing:
-        print(f"[error] Missing generated slide files: {', '.join(missing)}", file=sys.stderr)
-        return 1
+    for path in slide_paths:
+        if not path.exists():
+            print(f"[error] Missing generated slide file: {path}", file=sys.stderr, flush=True)
+            return 1
+        size = path.stat().st_size
+        if size == 0:
+            print(f"[error] Generated slide file is empty (0 bytes): {path}", file=sys.stderr, flush=True)
+            return 1
+        print(f"[telegram] Verified {path.name} ({size} bytes)", flush=True)
 
     caption_path = OUT_DIR / "caption.txt"
     caption_text = (
@@ -45,19 +50,19 @@ def main() -> int:
 
     api_base = f"https://api.telegram.org/bot{bot_token}"
 
-    # 1. Send all 4 PNGs as a media album (sendMediaGroup)
+    # 1. Send all 4 PNGs cleanly as a media album (no caption in media items)
     media_payload = [
-        {"type": "photo", "media": f"attach://slide_{i}"}
-        for i in range(1, 5)
+        {"type": "photo", "media": f"attach://slide_{idx}.png"}
+        for idx in range(len(slide_paths))
     ]
 
     opened_files = []
     try:
         files = {}
-        for i, path in enumerate(slide_paths, start=1):
+        for idx, path in enumerate(slide_paths):
             fh = path.open("rb")
             opened_files.append(fh)
-            files[f"slide_{i}"] = (path.name, fh, "image/png")
+            files[f"slide_{idx}.png"] = (path.name, fh, "image/png")
 
         resp = requests.post(
             f"{api_base}/sendMediaGroup",
@@ -68,13 +73,19 @@ def main() -> int:
             files=files,
             timeout=60,
         )
+        if not resp.ok:
+            print(
+                f"[telegram] sendMediaGroup failed ({resp.status_code}): {resp.text}",
+                file=sys.stderr,
+                flush=True,
+            )
         resp.raise_for_status()
-        print("Sent 4-slide IG carousel album to Telegram.")
+        print("Sent 4-slide IG carousel album to Telegram.", flush=True)
     finally:
         for fh in opened_files:
             fh.close()
 
-    # 2. Send the ready-to-paste Instagram caption as a follow-up message
+    # 2. Send the ready-to-paste Instagram caption as plain text (no parse_mode)
     if caption_text:
         msg_resp = requests.post(
             f"{api_base}/sendMessage",
@@ -85,8 +96,14 @@ def main() -> int:
             },
             timeout=30,
         )
+        if not msg_resp.ok:
+            print(
+                f"[telegram] sendMessage failed ({msg_resp.status_code}): {msg_resp.text}",
+                file=sys.stderr,
+                flush=True,
+            )
         msg_resp.raise_for_status()
-        print("Sent ready-to-paste Instagram caption to Telegram.")
+        print("Sent ready-to-paste Instagram caption to Telegram.", flush=True)
 
     return 0
 
