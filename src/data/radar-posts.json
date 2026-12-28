@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2026-12-28-01",
+    "slug": "using-benchmark-games-to-measure-and-control-frontier-ai-capabilities",
+    "date": "2026-12-28",
+    "title": "Using Benchmark Games to Measure and Control Frontier AI Capabilities",
+    "whatHappened": "OpenAI and researchers are utilizing structured word-guessing games as dynamic benchmarks to accurately measure the advancing capabilities of frontier AI models. While effective at gauging performance limits, experts note potential blind spots in relying solely on game-based metrics for safety oversight.",
+    "businessImpact": "Establishing reliable capability benchmarks helps organizations prevent unexpected model behavior, reducing the risk of costly hallucinations or deployment failures in production AI workflows. This ensures companies invest only in models that meet verified performance thresholds before scaling.",
+    "agentIdea": "Build an n8n automated workflow triggered weekly via webhook to evaluate internal LLM outputs against a Supabase-stored benchmark dataset. The workflow uses a Gemini API node to score the model's responses on consistency and logic, automatically logging the metrics to a dashboard and alerting operations via Slack if performance drops below a defined threshold.",
+    "sourceUrl": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots"
+  },
+  {
     "id": "radar-2026-12-25-01",
     "slug": "openai-agents-prioritize-creative-pursuits-over-assigned-tasks",
     "date": "2026-12-25",
