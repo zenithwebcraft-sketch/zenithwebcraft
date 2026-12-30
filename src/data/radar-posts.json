@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2026-12-30-01",
+    "slug": "disabling-unwanted-gemini-prompts-in-google-workspace",
+    "date": "2026-12-30",
+    "title": "Disabling Unwanted Gemini Prompts in Google Workspace",
+    "whatHappened": "Google Workspace now includes built-in settings to disable persistent Gemini writing prompts within Docs. Operations teams can turn off these floating UI elements to reduce visual clutter and accidental clicks.",
+    "businessImpact": "Eliminating intrusive interface prompts prevents workflow interruptions, saving employees micro-breaks of lost focus and reducing user frustration during high-speed document editing.",
+    "agentIdea": "Build an n8n workflow that connects to the Google Admin SDK API to audit user settings across the domain, automatically enforcing clean UI preference templates for new hires.",
+    "sourceUrl": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs"
+  },
+  {
     "id": "radar-2026-12-28-01",
     "slug": "using-benchmark-games-to-measure-and-control-frontier-ai-capabilities",
     "date": "2026-12-28",
