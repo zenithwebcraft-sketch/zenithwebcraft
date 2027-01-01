@@ -1,5 +1,15 @@
 [
   {
+    "id": "radar-2027-01-01-01",
+    "slug": "reclaiming-control-over-algorithmic-feeds-for-focused-business-intelligence",
+    "date": "2027-01-01",
+    "title": "Reclaiming Control Over Algorithmic Feeds for Focused Business Intelligence",
+    "whatHappened": "Social media platforms are increasingly introducing user-controlled algorithmic filters to help individuals curate their digital intake. This shift allows professionals to strip away noise and focus strictly on relevant industry signals.",
+    "businessImpact": "Saves team members up to 5 hours per week of unproductive scrolling by replacing manual platform checking with highly curated, targeted information streams, reducing digital fatigue and information overload.",
+    "agentIdea": "Build an n8n workflow triggered by RSS feeds and custom social API keyword filters, passing incoming posts through a Gemini classification node to filter out noise, and automatically appending only high-value industry insights into a centralized Supabase knowledge base for your team.",
+    "sourceUrl": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms"
+  },
+  {
     "id": "radar-2026-12-30-01",
     "slug": "disabling-unwanted-gemini-prompts-in-google-workspace",
     "date": "2026-12-30",
